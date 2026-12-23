@@ -1,0 +1,48 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AccountAdministration",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::123456789012:root"
+      },
+      "Action": "kms:*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "OnlyThroughRegionalS3",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Resource": "*",
+      "Action": [
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKey*",
+        "kms:ReEncrypt*"
+      ],
+      "Condition": {
+        "StringNotEquals": {
+          "kms:ViaService": "s3.eu-north-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "OnlyApplicationObjects",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Resource": "*",
+      "Action": [
+        "kms:Decrypt",
+        "kms:Encrypt",
+        "kms:GenerateDataKey*",
+        "kms:ReEncrypt*"
+      ],
+      "Condition": {
+        "StringNotLike": {
+          "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::4l1-securecloud-app-123456789012-eu-north-1/app/*"
+        }
+      }
+    }
+  ]
+}

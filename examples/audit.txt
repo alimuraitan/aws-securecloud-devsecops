@@ -1,0 +1,10 @@
+[PASS] VPC exists and is available
+[PASS] EC2 running in project VPC
+[PASS] S3 private - public access blocks and bucket policy
+[PASS] S3 default SSE-KMS with project key
+[PASS] KMS customer key enabled
+[PASS] IAM project role attached to EC2
+[PASS] SSH restricted - single IPv4 /32 on TCP 22
+[PASS] CloudTrail logging - multi-region and log validation
+[PASS] GuardDuty enabled
+===== PASS=9  FAIL=0  ERROR=0 =====

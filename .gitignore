@@ -1,0 +1,32 @@
+# Credentials and private keys
+.aws/
+*.pem
+*.key
+*.ppk
+.env
+.env.*
+credentials
+
+# Local configuration
+config/local.conf
+config/*.local
+.state/
+
+# Deployment outputs
+*.log
+logs/*
+evidence/*
+reports/*
+
+# Development environment
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Private lab exports
+/Private-*/
+/review-kit/
+/preserve-aws.sh
+*.zip
+*.tfstate*
